@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GuitarEd — Aprenda & Treine</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --border: #2a3040;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --orange: #f97316;
+      --navy: #1e293b;
+      --blue: #38bdf8;
+      --green: #22c55e;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: #fdfbf7;
+      border-radius: 12px;
+      border: 2px solid var(--orange);
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.8px;
+    }
+
+    .logo-guitar {
+      color: #16213e;
+      text-shadow: 1px 1px 0 #f97316, -1px -1px 0 #f97316;
+    }
+
+    .logo-ed {
+      background: #f97316;
+      color: #fff;
+      padding: 1px 7px 2px 5px;
+      border-radius: 5px;
+      margin-left: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .logo-sub {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #16213e;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .btn-test-voice {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: none;
+      background: #16213e;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #11141c;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .chip.green.active {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .display-box {
+      text-align: center;
+      padding: 16px 12px;
+      background: radial-gradient(circle at top, #232938, #141821);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .prompt-main {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1.15;
+    }
+
+    .prompt-answer {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 24px;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--orange);
+    }
+
+    .fretboard-wrap {
+      overflow-x: auto;
+      background: #12141b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    svg.fretboard {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-title">
+        <span class="logo-guitar">Guitar</span>
+        <span class="logo-ed">
+          Ed
+          <svg width="24" height="14" viewBox="0 0 48 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="9" width="22" height="8" fill="#ffffff" opacity="0.9"/>
+            <line x1="5" y1="9" x2="5" y2="17" stroke="#f97316" stroke-width="1.5"/>
+            <line x1="11" y1="9" x2="11" y2="17" stroke="#f97316" stroke-width="1.5"/>
+            <line x1="17" y1="9" x2="17" y2="17" stroke="#f97316" stroke-width="1.5"/>
+            <path d="M22 7 C28 3, 42 3, 45 9 C47 13, 44 19, 37 19 C31 19, 27 17, 22 17 Z" fill="#ffffff"/>
+            <circle cx="27" cy="7" r="1.4" fill="#f97316"/>
+            <circle cx="31" cy="7" r="1.4" fill="#f97316"/>
+            <circle cx="35" cy="7" r="1.4" fill="#f97316"/>
+            <circle cx="39" cy="8" r="1.4" fill="#f97316"/>
+            <circle cx="42" cy="10" r="1.4" fill="#f97316"/>
+            <circle cx="43" cy="13" r="1.4" fill="#f97316"/>
+          </svg>
+        </span>
+      </div>
+      <div class="logo-sub">APRENDA &amp; TREINE</div>
+    </div>
+
+    <div class="header-actions">
+      <div class="badge" id="wakeStatus">Tela Ativa</div>
+      <button class="btn-test-voice" onclick="testVoice()">🔊 Testar Voz</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('notes', this)">1. Achar Notas</button>
+    <button class="tab-btn" onclick="switchTab('caged', this)">2. CAGED + Penta</button>
+  </div>
+
+  <!-- ================= ABA 1: ACHAR NOTAS ================= -->
+  <div id="tab-notes" class="panel active">
+    <div class="display-box">
+      <div class="prompt-sub" id="notePromptSub">Pronto para treinar</div>
+      <div class="prompt-main" id="notePromptMain">Toque em Iniciar</div>
+      <div class="prompt-answer" id="notePromptAnswer"></div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn-primary" id="btnToggleNotes" onclick="toggleNoteTrainer()">Iniciar Treino</button>
+      <button class="btn-secondary" onclick="nextNoteQuestion(true)">Próxima Agora</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Cordas Ativas</div>
+      <div class="chip-row" id="stringChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Notas para Treinar</div>
+      <div class="chip-row" id="noteChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="slider-row">
+        <span>Tempo para responder:</span>
+        <input type="range" id="noteDelay" min="2" max="10" value="4" oninput="document.getElementById('noteDelayVal').textContent = this.value + 's'" />
+        <strong id="noteDelayVal" style="color:var(--text)">4s</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABA 2: CAGED + PENTATÔNICA ================= -->
+  <div id="tab-caged" class="panel">
+    <div class="display-box" style="padding: 12px;">
+      <div class="prompt-sub" id="cagedSub">Visualização &amp; Treino por Voz</div>
+      <div class="prompt-main" id="cagedMain" style="font-size: 1.55rem;">Dó Maior (C) — Forma de C</div>
+      <div class="prompt-answer" id="cagedHint" style="font-size: 0.85rem;">Tônica na 5ª corda (casa 3) e 2ª corda (casa 1)</div>
+    </div>
+
+    <div class="fretboard-wrap">
+      <svg class="fretboard" id="fretboardSvg" viewBox="0 0 640 195"></svg>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#f97316;"></span> Tônica (1)</div>
+        <div class="legend-item"><span class="dot" style="background:#38bdf8;"></span> Acorde CAGED (3ª e 5ª)</div>
+        <div class="legend-item"><span class="dot" style="background:#e2e8f0; border:2px solid #64748b;"></span> Pentatônica (2ª e 6ª)</div>
+        <div class="legend-item"><span class="dot" style="background:#22c55e;"></span> Escala Maior (4ª e 7ª)</div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <button class="btn-primary" id="btnToggleCaged" onclick="toggleCagedTrainer()">Treinar por Voz</button>
+      <button class="btn-secondary" onclick="nextCagedChallenge()">Sortear Próximo</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Tom (Tônica Maior)</div>
+      <div class="chip-row" id="keyChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Desenhos CAGED Ativos</div>
+      <div class="chip-row" id="shapeChips"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Camadas no Braço</div>
+      <div class="chip-row">
+        <button class="chip active" id="layerChord" onclick="toggleLayer('chord', this)">Acorde CAGED</button>
+        <button class="chip active" id="layerPenta" onclick="toggleLayer('penta', this)">Pentatônica (2/corda)</button>
+        <button class="chip green" id="layerMajor" onclick="toggleLayer('major', this)">+ 4ª e 7ª (Escala Maior)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="slider-row">
+        <span>Intervalo do treino por voz:</span>
+        <input type="range" id="cagedDelay" min="4" max="15" value="7" oninput="document.getElementById('cagedDelayVal').textContent = this.value + 's'" />
+        <strong id="cagedDelayVal" style="color:var(--text)">7s</strong>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ================= WAKE LOCK =================
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        await navigator.wakeLock.request('screen');
+        document.getElementById('wakeStatus').textContent = 'Tela Travada Ativa';
+      }
+    } catch (e) {
+      document.getElementById('wakeStatus').textContent = 'Modo Treino';
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+  requestWakeLock();
+
+  // ================= ÁUDIO & VOZ (DETECÇÃO AUTOMÁTICA ANDROID + WEBVIEW) =================
+  let ptVoice = null;
+  let audioCtx = null;
+
+  function playBeep(freq = 660, duration = 0.08) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      ptVoice = voices.find(v => v.lang === 'pt-BR')
+             || voices.find(v => v.lang.toLowerCase().includes('pt'))
+             || voices[0];
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function callNativeBridge(text) {
+    const bridgeNames = ['Android', 'AndroidTTS', 'App', 'JSInterface', 'NativeBridge', 'GuitarEd', 'TTS'];
+    const methodNames = ['speak', 'falar', 'tts', 'say', 'speakText', 'playAudio'];
+    for (const bName of bridgeNames) {
+      const obj = window[bName];
+      if (obj) {
+        for (const mName of methodNames) {
+          if (typeof obj[mName] === 'function') {
+            obj[mName](text);
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  function speak(text) {
+    // 1. Tenta ponte nativa do APK Android (MainActivity.kt -> AndroidTTS.speak)
+    if (callNativeBridge(text)) return;
+
+    // 2. Fallback Web Speech API com desbloqueio para Android WebView
+    if (!('speechSynthesis' in window)) {
+      playBeep(520, 0.1);
+      return;
+    }
+    try {
+      window.speechSynthesis.resume();
+      window.speechSynthesis.cancel();
+      if (!ptVoice) loadVoices();
+
+      const u = new SpeechSynthesisUtterance(text);
+      if (ptVoice) u.voice = ptVoice;
+      u.lang = 'pt-BR';
+      u.rate = 1.05;
+      u.volume = 1.0;
+
+      setTimeout(() => {
+        window.speechSynthesis.speak(u);
+      }, 60);
+    } catch (e) {
+      playBeep(520, 0.1);
+    }
+  }
+
+  function testVoice() {
+    playBeep(880, 0.08);
+    speak('GuitarEd pronto para treinar');
+  }
+
+  // ================= NAVEGAÇÃO ENTRE ABAS =================
+  function switchTab(tab, btn) {
+    stopNoteTrainer();
+    stopCagedTrainer();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'caged') renderFretboard();
+  }
+
+  // ================= DADOS MUSICAIS =================
+  const CHROMATIC = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const NOTE_NAMES_PT = {
+    'C': 'Dó', 'C#': 'Dó sustenido', 'D': 'Ré', 'D#': 'Ré sustenido',
+    'E': 'Mi', 'F': 'Fá', 'F#': 'Fá sustenido', 'G': 'Sol',
+    'G#': 'Sol sustenido', 'A': 'Lá', 'A#': 'Lá sustenido', 'B': 'Si'
+  };
+  const OPEN_STRINGS = [4, 9, 2, 7, 11, 4]; // 6ª E -> 1ª e
+  const STRING_LABELS = ['6ª (E)', '5ª (A)', '4ª (D)', '3ª (G)', '2ª (B)', '1ª (e)'];
+  const STRING_SPEAK = ['sexta corda', 'quinta corda', 'quarta corda', 'terceira corda', 'segunda corda', 'primeira corda'];
+
+  // ================= MÓDULO 1: ACHAR NOTAS =================
+  let activeStrings = [0, 1, 2, 3, 4, 5];
+  let activeNotes = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  let noteTimer = null;
+  let revealTimer = null;
+  let isNoteRunning = false;
+
+  function initNotesUI() {
+    const sWrap = document.getElementById('stringChips');
+    STRING_LABELS.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.className = 'chip active';
+      b.textContent = lbl;
+      b.onclick = () => {
+        if (activeStrings.includes(idx)) {
+          if (activeStrings.length === 1) return;
+          activeStrings = activeStrings.filter(i => i !== idx);
+          b.classList.remove('active');
+        } else {
+          activeStrings.push(idx);
+          b.classList.add('active');
+        }
+      };
+      sWrap.appendChild(b);
+    });
+
+    const nWrap = document.getElementById('noteChips');
+    ['C', 'D', 'E', 'F', 'G', 'A', 'B'].forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'chip active';
+      b.textContent = `${n} (${NOTE_NAMES_PT[n]})`;
+      b.onclick = () => {
+        if (activeNotes.includes(n)) {
+          if (activeNotes.length === 1) return;
+          activeNotes = activeNotes.filter(x => x !== n);
+          b.classList.remove('active');
+        } else {
+          activeNotes.push(n);
+          b.classList.add('active');
+        }
+      };
+      nWrap.appendChild(b);
+    });
+  }
+
+  function findFrets(stringIdx, noteName) {
+    const targetIdx = CHROMATIC.indexOf(noteName);
+    const openIdx = OPEN_STRINGS[stringIdx];
+    const f1 = (targetIdx - openIdx + 12) % 12;
+    const f2 = f1 + 12;
+    return f2 <= 15 ? [f1, f2] : [f1];
+  }
+
+  function nextNoteQuestion() {
+    clearTimeout(revealTimer);
+    clearTimeout(noteTimer);
+
+    const sIdx = activeStrings[Math.floor(Math.random() * activeStrings.length)];
+    const note = activeNotes[Math.floor(Math.random() * activeNotes.length)];
+    const frets = findFrets(sIdx, note);
+    const delayMs = parseInt(document.getElementById('noteDelay').value, 10) * 1000;
+
+    document.getElementById('notePromptSub').textContent = STRING_LABELS[sIdx];
+    document.getElementById('notePromptMain').textContent = `${note} (${NOTE_NAMES_PT[note]})`;
+    document.getElementById('notePromptAnswer').textContent = '...';
+
+    speak(`${NOTE_NAMES_PT[note]}, na ${STRING_SPEAK[sIdx]}`);
+
+    revealTimer = setTimeout(() => {
+      const respText = frets.length > 1 ? `Casas ${frets[0]} e ${frets[1]}` : `Casa ${frets[0]}`;
+      document.getElementById('notePromptAnswer').textContent = respText;
+      playBeep(740, 0.06);
+      speak(respText);
+
+      if (isNoteRunning) {
+        noteTimer = setTimeout(() => nextNoteQuestion(), 2400);
+      }
+    }, delayMs);
+  }
+
+  function toggleNoteTrainer() {
+    if (isNoteRunning) {
+      stopNoteTrainer();
+    } else {
+      isNoteRunning = true;
+      document.getElementById('btnToggleNotes').textContent = 'Parar Treino';
+      playBeep(660, 0.06);
+      nextNoteQuestion();
+    }
+  }
+
+  function stopNoteTrainer() {
+    isNoteRunning = false;
+    clearTimeout(revealTimer);
+    clearTimeout(noteTimer);
+    document.getElementById('btnToggleNotes').textContent = 'Iniciar Treino';
+  }
+
+  // ================= MÓDULO 2: CAGED + PENTATÔNICA =================
+  const CAGED_SHAPES = {
+    'C': {
+      name: 'Forma de C',
+      anchorString: 1,
+      span: [-3, 1],
+      chord: [[1, 0], [2, -1], [3, -3], [4, -2], [5, -3]],
+      penta: [
+        [0, -3], [0, 0],
+        [1, -3], [1, 0],
+        [2, -3], [2, -1],
+        [3, -3], [3, -1],
+        [4, -2], [4, 0],
+        [5, -3], [5, 0]
+      ],
+      hint: 'Tônica na 5ª corda e na 2ª corda'
+    },
+    'A': {
+      name: 'Forma de A',
+      anchorString: 1,
+      span: [-1, 3],
+      chord: [[1, 0], [2, 2], [3, 2], [4, 2], [5, 0]],
+      penta: [
+        [0, 0], [0, 2],
+        [1, 0], [1, 2],
+        [2, -1], [2, 2],
+        [3, -1], [3, 2],
+        [4, 0], [4, 2],
+        [5, 0], [5, 2]
+      ],
+      hint: 'Pestana na tônica da 5ª corda; outra tônica na 3ª corda'
+    },
+    'G': {
+      name: 'Forma de G',
+      anchorString: 0,
+      span: [-3, 1],
+      chord: [[0, 0], [1, -1], [2, -3], [3, -3], [4, -3], [5, 0]],
+      penta: [
+        [0, -3], [0, 0],
+        [1, -3], [1, -1],
+        [2, -3], [2, -1],
+        [3, -3], [3, -1],
+        [4, -3], [4, 0],
+        [5, -3], [5, 0]
+      ],
+      hint: 'Tônicas na 6ª, 3ª e 1ª cordas (meia-pestana 3 casas atrás)'
+    },
+    'E': {
+      name: 'Forma de E',
+      anchorString: 0,
+      span: [-1, 3],
+      chord: [[0, 0], [1, 2], [2, 2], [3, 1], [4, 0], [5, 0]],
+      penta: [
+        [0, 0], [0, 2],
+        [1, -1], [1, 2],
+        [2, -1], [2, 2],
+        [3, -1], [3, 1],
+        [4, 0], [4, 2],
+        [5, 0], [5, 2]
+      ],
+      hint: 'Pestana clássica com tônica na 6ª, 4ª e 1ª cordas'
+    },
+    'D': {
+      name: 'Forma de D',
+      anchorString: 2,
+      span: [0, 4],
+      chord: [[2, 0], [3, 2], [4, 3], [5, 2]],
+      penta: [
+        [0, 0], [0, 2],
+        [1, 0], [1, 2],
+        [2, 0], [2, 2],
+        [3, -1], [3, 2],
+        [4, 0], [4, 3],
+        [5, 0], [5, 2]
+      ],
+      hint: 'Sem pestana: tônica na 4ª corda e na 2ª corda'
+    }
+  };
+
+  let selectedKey = 'C';
+  let selectedShape = 'C';
+  let activeShapes = ['C', 'A', 'G', 'E', 'D'];
+  let layers = { chord: true, penta: true, major: false };
+  let cagedTimer = null;
+  let isCagedRunning = false;
+
+  function initCagedUI() {
+    const kWrap = document.getElementById('keyChips');
+    ['C', 'D', 'E', 'F', 'G', 'A', 'B'].forEach(k => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (k === selectedKey ? ' active' : '');
+      b.textContent = k;
+      b.onclick = () => {
+        selectedKey = k;
+        kWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        b.classList.add('active');
+        renderFretboard();
+      };
+      kWrap.appendChild(b);
+    });
+
+    const sWrap = document.getElementById('shapeChips');
+    ['C', 'A', 'G', 'E', 'D'].forEach(sh => {
+      const b = document.createElement('button');
+      b.className = 'chip active';
+      b.textContent = `Forma de ${sh}`;
+      b.onclick = () => {
+        selectedShape = sh;
+        if (activeShapes.includes(sh)) {
+          if (activeShapes.length > 1) {
+            activeShapes = activeShapes.filter(x => x !== sh);
+            b.classList.remove('active');
+          }
+        } else {
+          activeShapes.push(sh);
+          b.classList.add('active');
+        }
+        renderFretboard();
+      };
+      sWrap.appendChild(b);
+    });
+  }
+
+  function toggleLayer(layerName, btn) {
+    layers[layerName] = !layers[layerName];
+    btn.classList.toggle('active');
+    renderFretboard();
+  }
+
+  function getBaseFret(key, shapeKey) {
+    const def = CAGED_SHAPES[shapeKey];
+    const keyIdx = CHROMATIC.indexOf(key);
+    const openIdx = OPEN_STRINGS[def.anchorString];
+    let fret = (keyIdx - openIdx + 12) % 12;
+    if (fret + def.span[0] < 0) fret += 12;
+    return fret;
+  }
+
+  function getNoteAt(stringIdx, fret) {
+    const idx = (OPEN_STRINGS[stringIdx] + fret) % 12;
+    return CHROMATIC[idx];
+  }
+
+  function renderFretboard() {
+    const svg = document.getElementById('fretboardSvg');
+    const def = CAGED_SHAPES[selectedShape];
+    const baseFret = getBaseFret(selectedKey, selectedShape);
+
+    const minFret = Math.max(0, baseFret + def.span[0]);
+    const maxFret = baseFret + def.span[1];
+    const startFret = Math.max(0, minFret - 1);
+    const endFret = Math.max(startFret + 5, maxFret + 1);
+    const numFrets = endFret - startFret;
+
+    const keyIdx = CHROMATIC.indexOf(selectedKey);
+    const majorFourth = CHROMATIC[(keyIdx + 5) % 12];
+    const majorSeventh = CHROMATIC[(keyIdx + 11) % 12];
+
+    document.getElementById('cagedMain').textContent = `${NOTE_NAMES_PT[selectedKey]} Maior (${selectedKey}) — ${def.name}`;
+    document.getElementById('cagedHint').textContent = `${def.hint} (região das casas ${minFret} a ${maxFret})`;
+
+    const leftPad = 48;
+    const topPad = 24;
+    const width = 570;
+    const height = 145;
+    const fretW = width / numFrets;
+    const strGap = height / 5;
+
+    let html = `<rect x="${leftPad}" y="${topPad}" width="${width}" height="${height}" rx="4" fill="#1e1b18" stroke="#334155" />`;
+
+    for (let i = 0; i <= numFrets; i++) {
+      const fNum = startFret + i;
+      const x = leftPad + i * fretW;
+      const isNut = fNum === 0;
+      html += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + height}" stroke="${isNut ? '#f8fafc' : '#64748b'}" stroke-width="${isNut ? 5 : 2}" />`;
+      if (i < numFrets) {
+        const labelFret = fNum + 1;
+        html += `<text x="${x + fretW / 2}" y="${topPad + height + 18}" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">${labelFret}</text>`;
+      }
+    }
+
+    for (let s = 0; s < 6; s++) {
+      const visualRow = 5 - s;
+      const y = topPad + visualRow * strGap;
+      const thickness = 1 + (s === 0 ? 2 : (5 - s) * 0.35);
+      html += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + width}" y2="${y}" stroke="#cbd5e1" stroke-width="${thickness.toFixed(1)}" opacity="0.75" />`;
+      html += `<text x="22" y="${y + 4}" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">${STRING_LABELS[s]}</text>`;
+    }
+
+    const chordMap = new Set(def.chord.map(([s, off]) => `${s}:${baseFret + off}`));
+    const pentaMap = new Set(def.penta.map(([s, off]) => `${s}:${baseFret + off}`));
+
+    for (let s = 0; s < 6; s++) {
+      const visualRow = 5 - s;
+      const y = topPad + visualRow * strGap;
+
+      for (let f = startFret; f <= endFret; f++) {
+        const keyPos = `${s}:${f}`;
+        const noteName = getNoteAt(s, f);
+        const isRoot = noteName === selectedKey;
+        const inChord = chordMap.has(keyPos);
+        const inPenta = pentaMap.has(keyPos);
+        const isMajorExt = (noteName === majorFourth || noteName === majorSeventh) && f >= minFret && f <= maxFret;
+
+        let draw = false;
+        let fill = '#1e293b';
+        let stroke = '#94a3b8';
+
+        if (layers.major && isMajorExt && !inPenta) {
+          draw = true;
+          fill = '#166534';
+          stroke = '#22c55e';
+        }
+        if (layers.penta && inPenta) {
+          draw = true;
+          fill = '#1e293b';
+          stroke = '#e2e8f0';
+        }
+        if (layers.chord && inChord) {
+          draw = true;
+          fill = isRoot ? '#f97316' : '#0284c7';
+          stroke = isRoot ? '#fed7aa' : '#7dd3fc';
+        }
+        if (!layers.chord && layers.penta && inPenta && isRoot) {
+          fill = '#f97316';
+          stroke = '#fed7aa';
+        }
+
+        if (!draw) continue;
+
+        const cx = f === 0 ? leftPad - 12 : leftPad + (f - startFret - 0.5) * fretW;
+        html += `<circle cx="${cx}" cy="${y}" r="11.5" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+        html += `<text x="${cx}" y="${y + 4}" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">${noteName}</text>`;
+      }
+    }
+
+    svg.innerHTML = html;
+  }
+
+  function nextCagedChallenge() {
+    clearTimeout(cagedTimer);
+    const keys = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+    selectedKey = keys[Math.floor(Math.random() * keys.length)];
+    selectedShape = activeShapes[Math.floor(Math.random() * activeShapes.length)];
+
+    document.querySelectorAll('#keyChips .chip').forEach(c => {
+      c.classList.toggle('active', c.textContent === selectedKey);
+    });
+
+    renderFretboard();
+    const def = CAGED_SHAPES[selectedShape];
+    speak(`${NOTE_NAMES_PT[selectedKey]} Maior, ${def.name}`);
+
+    if (isCagedRunning) {
+      const delayMs = parseInt(document.getElementById('cagedDelay').value, 10) * 1000;
+      cagedTimer = setTimeout(nextCagedChallenge, delayMs);
+    }
+  }
+
+  function toggleCagedTrainer() {
+    if (isCagedRunning) {
+      stopCagedTrainer();
+    } else {
+      isCagedRunning = true;
+      document.getElementById('btnToggleCaged').textContent = 'Parar Treino';
+      playBeep(660, 0.06);
+      nextCagedChallenge();
+    }
+  }
+
+  function stopCagedTrainer() {
+    isCagedRunning = false;
+    clearTimeout(cagedTimer);
+    document.getElementById('btnToggleCaged').textContent = 'Treinar por Voz';
+  }
+
+  initNotesUI();
+  initCagedUI();
+  renderFretboard();
+</script>
+</body>
+</html>
